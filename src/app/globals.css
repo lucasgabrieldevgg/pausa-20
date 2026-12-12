@@ -156,3 +156,33 @@
 
 /* browser surfaces */
 ::selection{background:color-mix(in oklab,var(--primary) 30%,transparent)}
+
+/* vida-visivel: the idle timer ring breathes and a dot orbits it, so the
+   first screen is visibly alive before the timer even starts. */
+@keyframes pausa-orbita { to { transform: rotate(360deg); } }
+@keyframes pausa-respira {
+  0%, 100% { transform: scale(1); opacity: 0.55; }
+  50% { transform: scale(1.045); opacity: 1; }
+}
+.timer-vivo::before {
+  content: "";
+  position: absolute;
+  inset: -14px;
+  border-radius: 9999px;
+  border: 2px solid color-mix(in oklab, var(--primary) 45%, transparent);
+  animation: pausa-respira 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+.timer-vivo::after {
+  content: "";
+  position: absolute;
+  inset: -14px;
+  border-radius: 9999px;
+  background: radial-gradient(circle 7px at 50% 0%, var(--primary) 98%, transparent);
+  animation: pausa-orbita 4.5s linear infinite;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .timer-vivo::before, .timer-vivo::after { animation: none !important; }
+  .timer-vivo::after { display: none; }
+}

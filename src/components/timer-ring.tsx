@@ -25,7 +25,7 @@ export function TimerRing({
 
   return (
     <div
-      className="relative inline-flex items-center justify-center"
+      className="timer-vivo relative inline-flex items-center justify-center"
       style={{ width: size, height: size }}
       role="img"
       aria-label={`Progresso do ciclo: ${Math.round(clamped * 100)}%`}
