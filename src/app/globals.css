@@ -182,6 +182,10 @@
   animation: pausa-orbita 4.5s linear infinite;
   pointer-events: none;
 }
+@media (prefers-reduced-motion: no-preference) {
+  /* signature loops never depend on a JS release class */
+  .timer-vivo::before, .timer-vivo::after, .animate-breathe { animation-play-state: running; }
+}
 @media (prefers-reduced-motion: reduce) {
   .timer-vivo::before, .timer-vivo::after { animation: none !important; }
   .timer-vivo::after { display: none; }
