@@ -4,7 +4,7 @@
 
 **Lembrete periódico para descansar os olhos — regra 20-20-20 com desafios personalizados.**
 
-[![ci](https://github.com/lucasgabrieldevgg/pausa-20/actions/workflows/ci.yml/badge.svg)](https://github.com/lucasgabrieldevgg/pausa-20/actions/workflows/ci.yml)
+[![ci](https://github.com/lucsdevgg/pausa-20/actions/workflows/ci.yml/badge.svg)](https://github.com/lucsdevgg/pausa-20/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 > 🔗 **Teste agora: [https://pausa-20.vercel.app](https://pausa-20.vercel.app)**

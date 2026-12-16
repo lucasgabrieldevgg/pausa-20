@@ -4,7 +4,7 @@
 
 **A periodic reminder to rest your eyes — the 20-20-20 rule with personalized challenges.**
 
-[![ci](https://github.com/lucasgabrieldevgg/pausa-20/actions/workflows/ci.yml/badge.svg)](https://github.com/lucasgabrieldevgg/pausa-20/actions/workflows/ci.yml)
+[![ci](https://github.com/lucsdevgg/pausa-20/actions/workflows/ci.yml/badge.svg)](https://github.com/lucsdevgg/pausa-20/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 > 🔗 **Try it now: [https://pausa-20.vercel.app](https://pausa-20.vercel.app)**
