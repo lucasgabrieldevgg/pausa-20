@@ -3,6 +3,7 @@ import { Quicksand, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { ThemeProvider } from "@/components/theme-provider";
+import { LanguageProvider } from "@/lib/i18n";
 
 // Identidade RESPIRO: Quicksand (arredondada, calma — app de pausa/descanso)
 // + JetBrains Mono (relógio e números tabulares). Zero fonte-default de template.
@@ -19,23 +20,24 @@ const jbm = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Pausa 20 — Lembrete para descansar os olhos",
+  title: "Pause 20 — Eye-rest reminder",
   description:
-    "Deixe a aba aberta e receba avisos periódicos para tirar os olhos da tela e olhar para outras coisas. Baseado na regra 20-20-20, com desafios rápidos e pausas guiadas de 20 segundos.",
+    "Keep this tab open and get periodic reminders to take your eyes off the screen and look at other things. Based on the 20-20-20 rule, with quick challenges and guided 20-second breaks.",
   keywords: [
-    "regra 20-20-20",
-    "descanso visual",
-    "saúde ocular",
-    "pausa para os olhos",
-    "fadiga ocular",
-    "produtividade",
+    "20-20-20 rule",
+    "eye rest",
+    "eye health",
+    "screen break",
+    "eye strain",
+    "productivity",
   ],
-  authors: [{ name: "Pausa 20" }],
+  authors: [{ name: "Lucas Gabriel", url: "https://github.com/lucsdevgg" }],
   openGraph: {
-    title: "Pausa 20 — Lembrete para descansar os olhos",
+    title: "Pause 20 — Eye-rest reminder",
     description:
-      "A cada 20 minutos, um lembrete (ou um desafio rápido) para tirar os olhos da tela por 20 segundos.",
-    siteName: "Pausa 20",
+      "Every 20 minutes, a reminder (or a quick challenge) to take your eyes off the screen for 20 seconds.",
+    url: "https://pause-20.vercel.app",
+    siteName: "Pause 20",
     type: "website",
   },
 };
@@ -53,7 +55,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <body
         className={`${quicksand.variable} ${jbm.variable} antialiased bg-background text-foreground`}
       >
@@ -63,8 +65,10 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          {children}
-          <Toaster />
+          <LanguageProvider>
+            {children}
+            <Toaster />
+          </LanguageProvider>
         </ThemeProvider>
       </body>
     </html>

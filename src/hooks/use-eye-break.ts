@@ -1,7 +1,8 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { getRandomChallenge, type Challenge } from '@/lib/challenges'
+import { challengeText, getRandomChallenge, type Challenge } from '@/lib/challenges'
+import { useLanguage } from '@/lib/i18n'
 import {
   isAlarmSoundId,
   playAlarm,
@@ -128,6 +129,7 @@ function saveBreaksToday(count: number) {
 }
 
 export function useEyeBreak() {
+  const { lang, t } = useLanguage()
   const [hydrated, setHydrated] = useState(false)
   const [settings, setSettings] = useState<EyeBreakSettings>(DEFAULT_SETTINGS)
   const [status, setStatus] = useState<TimerStatus>('idle')
@@ -193,8 +195,8 @@ export function useEyeBreak() {
     ) {
       const c = getRandomChallenge(undefined, s.disabledChallenges)
       try {
-        new Notification('Hora da pausa 👁️', {
-          body: c.tip,
+        new Notification(t('notificationTitle'), {
+          body: challengeText(c, lang).tip,
           tag: 'pausa20',
         })
       } catch {
@@ -207,7 +209,7 @@ export function useEyeBreak() {
     } else {
       setStatus('alert')
     }
-  }, [])
+  }, [lang, t])
 
   // Tick do timer — baseado em timestamp, então continua preciso mesmo se
   // o navegador limitar o setInterval em aba em segundo plano.
@@ -242,13 +244,13 @@ export function useEyeBreak() {
       const totalSec = Math.ceil(remainingMs / 1000)
       const mm = String(Math.floor(totalSec / 60)).padStart(2, '0')
       const ss = String(totalSec % 60).padStart(2, '0')
-      document.title = `${mm}:${ss} · Pausa 20`
+      document.title = `${mm}:${ss} · ${t('appName')}`
     } else if (status === 'breaking') {
-      document.title = 'Pausa ativa 👁️ · Pausa 20'
+      document.title = `${t('titleBreaking')} · ${t('appName')}`
     } else {
-      document.title = 'Pausa 20 — Lembrete para descansar os olhos'
+      document.title = t('metaTitle')
     }
-  }, [status, remainingMs])
+  }, [status, remainingMs, t])
 
   // Ações
   const start = useCallback(() => startCycle(), [startCycle])

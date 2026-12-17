@@ -23,7 +23,6 @@ next-env.d.ts
 /.zscripts/
 Caddyfile
 /examples/
-/tests/
 /worklog.md
 /download/
 /scripts/

@@ -29,7 +29,9 @@ import {
   SheetTrigger,
 } from '@/components/ui/sheet'
 import { Switch } from '@/components/ui/switch'
-import { CHALLENGES } from '@/lib/challenges'
+import { challengeText, CHALLENGES } from '@/lib/challenges'
+import { useLanguage } from '@/lib/i18n'
+import { ALARM_NAME } from '@/lib/i18n-dict'
 import type { AlarmDuration, EyeBreakSettings } from '@/hooks/use-eye-break'
 import { ALARM_SOUNDS, previewAlarm, primeAudio, type AlarmSoundId } from '@/lib/sound'
 
@@ -44,16 +46,13 @@ interface SettingsPanelProps {
 
 const INTERVALS = [5, 10, 15, 20, 30, 45, 60] as const
 
-const ALARM_DURATION_OPTIONS: ReadonlyArray<{
-  value: AlarmDuration
-  label: string
-}> = [
-  { value: 'until-off', label: '🔁 Toca até eu desligar' },
-  { value: 5, label: '5 segundos' },
-  { value: 10, label: '10 segundos' },
-  { value: 15, label: '15 segundos' },
-  { value: 30, label: '30 segundos' },
-  { value: 60, label: '1 minuto' },
+const ALARM_DURATION_VALUES: readonly AlarmDuration[] = [
+  'until-off',
+  5,
+  10,
+  15,
+  30,
+  60,
 ]
 
 export function SettingsPanel({
@@ -62,6 +61,7 @@ export function SettingsPanel({
   onRequestNotifications,
   onTestAlert,
 }: SettingsPanelProps) {
+  const { lang, t } = useLanguage()
   const [permission, setPermission] = useState<string | null>(null)
   const [open, setOpen] = useState(false)
 
@@ -98,22 +98,20 @@ export function SettingsPanel({
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button variant="ghost" size="icon" aria-label="Abrir configurações">
+        <Button variant="ghost" size="icon" aria-label={t('openSettings')}>
           <Settings className="h-5 w-5" />
         </Button>
       </SheetTrigger>
       <SheetContent side="right" className="flex w-full flex-col gap-6 sm:max-w-md">
         <SheetHeader>
-          <SheetTitle>Configurações</SheetTitle>
-          <SheetDescription>
-            Ajuste o ritmo das pausas do jeito que funciona para você.
-          </SheetDescription>
+          <SheetTitle>{t('settings')}</SheetTitle>
+          <SheetDescription>{t('settingsDesc')}</SheetDescription>
         </SheetHeader>
 
         <div className="scrollbar-fine flex flex-col gap-6 overflow-y-auto px-4 pb-6">
           {/* Intervalo */}
           <div className="space-y-2">
-            <Label htmlFor="interval">Avisar a cada</Label>
+            <Label htmlFor="interval">{t('remindEvery')}</Label>
             <Select
               value={String(settings.intervalMinutes)}
               onValueChange={(value) =>
@@ -121,26 +119,24 @@ export function SettingsPanel({
               }
             >
               <SelectTrigger id="interval" className="w-full">
-                <SelectValue placeholder="Escolha o intervalo" />
+                <SelectValue placeholder={t('chooseInterval')} />
               </SelectTrigger>
               <SelectContent>
                 {INTERVALS.map((min) => (
                   <SelectItem key={min} value={String(min)}>
-                    {min === 20 ? '20 minutos (recomendado)' : `${min} minutos`}
+                    {min === 20 ? t('minutesRecommended') : t('minutesN', { n: min })}
                   </SelectItem>
                 ))}
               </SelectContent>
             </Select>
             <p className="text-xs text-muted-foreground">
-              O ideal, pela regra 20-20-20, é pausar a cada 20 minutos ou
-              menos. Prefere interrupções menos frequentes? Os intervalos
-              maiores estão aí — mas 20 min segue o recomendado.
+{t('intervalHelp')}
             </p>
           </div>
 
           {/* Modo */}
           <div className="space-y-2">
-            <Label htmlFor="mode">Estilo do aviso</Label>
+            <Label htmlFor="mode">{t('alertStyle')}</Label>
             <Select
               value={settings.mode}
               onValueChange={(value) =>
@@ -148,32 +144,33 @@ export function SettingsPanel({
               }
             >
               <SelectTrigger id="mode" className="w-full">
-                <SelectValue placeholder="Escolha o estilo" />
+                <SelectValue placeholder={t('chooseStyle')} />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="challenge">🎯 Desafio guiado</SelectItem>
-                <SelectItem value="simple">🔔 Só avisar</SelectItem>
+                <SelectItem value="challenge">{t('styleChallenge')}</SelectItem>
+                <SelectItem value="simple">{t('styleSimple')}</SelectItem>
               </SelectContent>
             </Select>
             <p className="text-xs text-muted-foreground">
               {settings.mode === 'challenge'
-                ? 'Um desafio rápido em tela cheia com contagem de 20s.'
-                : 'Apenas um aviso discreto na tela, sem interromper.'}
+                ? t('styleChallengeHelp')
+                : t('styleSimpleHelp')}
             </p>
           </div>
 
           {/* Desafios personalizados */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <Label>Desafios</Label>
+              <Label>{t('challenges')}</Label>
               <span className="text-xs tabular-nums text-muted-foreground">
-                {CHALLENGES.length - disabledCount} de {CHALLENGES.length}{' '}
-                ativos
+{t('activeOf', {
+                  active: CHALLENGES.length - disabledCount,
+                  total: CHALLENGES.length,
+                })}
               </span>
             </div>
             <p className="text-xs text-muted-foreground">
-              Marque só os desafios que você consegue (e quer) fazer — os
-              desmarcados nunca aparecem no sorteio.
+{t('challengesHelp')}
             </p>
             <div className="scrollbar-fine max-h-72 space-y-0.5 overflow-y-auto rounded-lg border p-1.5">
               {CHALLENGES.map((c) => {
@@ -192,10 +189,10 @@ export function SettingsPanel({
                       checked={checked}
                       disabled={isLastEnabled}
                       onCheckedChange={() => toggleChallenge(c.id)}
-                      aria-label={`Desafio ${c.title}`}
+                      aria-label={t('challengeAria', { title: challengeText(c, lang).title })}
                     />
                     <span aria-hidden="true">{c.emoji}</span>
-                    <span className="text-sm leading-tight">{c.title}</span>
+                    <span className="text-sm leading-tight">{challengeText(c, lang).title}</span>
                   </label>
                 )
               })}
@@ -207,7 +204,7 @@ export function SettingsPanel({
                 className="w-full"
                 onClick={enableAllChallenges}
               >
-                Ativar todos
+                {t('enableAll')}
               </Button>
             )}
           </div>
@@ -222,9 +219,9 @@ export function SettingsPanel({
                   <VolumeX className="h-4 w-4" aria-hidden="true" />
                 )}
                 <div className="space-y-0.5">
-                  <Label htmlFor="sound">Som</Label>
+                  <Label htmlFor="sound">{t('sound')}</Label>
                   <p className="text-xs text-muted-foreground">
-                    Alarme quando o ciclo terminar
+                    {t('soundHelp')}
                   </p>
                 </div>
               </div>
@@ -237,7 +234,7 @@ export function SettingsPanel({
 
             {settings.sound && (
               <div className="space-y-2 border-t pt-3">
-                <Label htmlFor="alarm-sound">Som do alarme</Label>
+                <Label htmlFor="alarm-sound">{t('alarmSound')}</Label>
                 <div className="flex gap-2">
                   <Select
                     value={settings.alarmSound}
@@ -249,12 +246,12 @@ export function SettingsPanel({
                     }}
                   >
                     <SelectTrigger id="alarm-sound" className="w-full">
-                      <SelectValue placeholder="Escolha o som" />
+                      <SelectValue placeholder={t('chooseSound')} />
                     </SelectTrigger>
                     <SelectContent>
                       {ALARM_SOUNDS.map((s) => (
                         <SelectItem key={s.id} value={s.id}>
-                          {s.emoji} {s.name}
+                          {s.emoji} {ALARM_NAME[lang][s.id] ?? s.name}
                         </SelectItem>
                       ))}
                     </SelectContent>
@@ -262,7 +259,7 @@ export function SettingsPanel({
                   <Button
                     variant="outline"
                     size="icon"
-                    aria-label="Ouvir prévia do som do alarme"
+                    aria-label={t('previewAlarmAria')}
                     onClick={() => {
                       primeAudio()
                       previewAlarm(settings.alarmSound)
@@ -272,11 +269,10 @@ export function SettingsPanel({
                   </Button>
                 </div>
                 <p className="text-xs text-muted-foreground">
-                  Toque no ▶ para ouvir a prévia. Qualquer clique ou tecla
-                  interrompe o alarme na hora.
+{t('previewHelp')}
                 </p>
 
-                <Label htmlFor="alarm-duration">Duração do alarme</Label>
+                <Label htmlFor="alarm-duration">{t('alarmDuration')}</Label>
                 <Select
                   value={String(settings.alarmDuration)}
                   onValueChange={(value) =>
@@ -289,20 +285,24 @@ export function SettingsPanel({
                   }
                 >
                   <SelectTrigger id="alarm-duration" className="w-full">
-                    <SelectValue placeholder="Escolha a duração" />
+                    <SelectValue placeholder={t('chooseDuration')} />
                   </SelectTrigger>
                   <SelectContent>
-                    {ALARM_DURATION_OPTIONS.map((opt) => (
-                      <SelectItem key={String(opt.value)} value={String(opt.value)}>
-                        {opt.label}
+                    {ALARM_DURATION_VALUES.map((value) => (
+                      <SelectItem key={String(value)} value={String(value)}>
+                        {value === 'until-off'
+                          ? t('durationUntilOff')
+                          : value === 60
+                            ? t('durationMinute')
+                            : t('durationSeconds', { n: value })}
                       </SelectItem>
                     ))}
                   </SelectContent>
                 </Select>
                 <p className="text-xs text-muted-foreground">
                   {settings.alarmDuration === 'until-off'
-                    ? 'O alarme repete sem parar até você clicar em qualquer lugar da página.'
-                    : 'O alarme repete pelo tempo escolhido — e um clique interrompe antes, se você quiser.'}
+                    ? t('durationUntilOffHelp')
+                    : t('durationTimedHelp')}
                 </p>
               </div>
             )}
@@ -317,9 +317,9 @@ export function SettingsPanel({
                 <BellOff className="h-4 w-4" aria-hidden="true" />
               )}
               <div className="space-y-0.5">
-                <Label htmlFor="notifications">Notificações</Label>
+                <Label htmlFor="notifications">{t('notifications')}</Label>
                 <p className="text-xs text-muted-foreground">
-                  Avisar pelo sistema mesmo em outra aba
+                  {t('notificationsHelp')}
                 </p>
               </div>
             </div>
@@ -331,8 +331,7 @@ export function SettingsPanel({
           </div>
           {permission === 'denied' && (
             <p className="-mt-4 text-xs text-destructive">
-              As notificações estão bloqueadas nas permissões do navegador.
-              Libere o acesso nas configurações do site.
+{t('notificationsDenied')}
             </p>
           )}
 
@@ -348,10 +347,10 @@ export function SettingsPanel({
               }}
             >
               <FlaskConical className="mr-2 h-4 w-4" aria-hidden="true" />
-              Testar aviso agora
+              {t('testAlert')}
             </Button>
             <p className="text-xs text-muted-foreground">
-              Quer ver como fica? Dispara um aviso de exemplo imediatamente.
+{t('testAlertHelp')}
             </p>
           </div>
         </div>

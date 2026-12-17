@@ -1,15 +1,15 @@
 [🇧🇷 Português](README.pt-BR.md)
 
-# Pausa 20 👁️
+# Pause 20 👁️
 
 **A periodic reminder to rest your eyes — the 20-20-20 rule with personalized challenges.**
 
-[![ci](https://github.com/lucsdevgg/pausa-20/actions/workflows/ci.yml/badge.svg)](https://github.com/lucsdevgg/pausa-20/actions/workflows/ci.yml)
+[![ci](https://github.com/lucsdevgg/pause-20/actions/workflows/ci.yml/badge.svg)](https://github.com/lucsdevgg/pause-20/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-> 🔗 **Try it now: [https://pausa-20.vercel.app](https://pausa-20.vercel.app)**
+> 🔗 **Try it now: [https://pause-20.vercel.app](https://pause-20.vercel.app)**
 
-Leave the tab open and Pausa 20 reminds you, periodically, to take your eyes off the screen — or sends you a quick challenge to do on the spot.
+Leave the tab open and Pause 20 reminds you, periodically, to take your eyes off the screen — or sends you a quick challenge to do on the spot.
 
 ## 💡 The 20-20-20 rule
 
@@ -50,7 +50,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## ☁️ Deploy
 
-Hosted on [Vercel](https://vercel.com) → **https://pausa-20.vercel.app**
+Hosted on [Vercel](https://vercel.com) → **https://pause-20.vercel.app**
 
 ## 🧪 Development
 

@@ -3,16 +3,18 @@
 import { Moon, Sun } from 'lucide-react'
 import { useTheme } from 'next-themes'
 import { Button } from '@/components/ui/button'
+import { useLanguage } from '@/lib/i18n'
 
 export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme()
+  const { t } = useLanguage()
 
   return (
     <Button
       variant="ghost"
       size="icon"
-      aria-label="Alternar tema claro/escuro"
-      title="Alternar tema"
+      aria-label={t('themeAria')}
+      title={t('themeTitle')}
       onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
     >
       {/* A troca de ícone acontece via CSS — sem risco de mismatch de hidratação */}

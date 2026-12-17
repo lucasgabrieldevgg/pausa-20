@@ -4,7 +4,8 @@ import { CheckCircle2, RefreshCw, SkipForward } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { TimerRing } from '@/components/timer-ring'
 import { Button } from '@/components/ui/button'
-import type { Challenge } from '@/lib/challenges'
+import { challengeText, type Challenge } from '@/lib/challenges'
+import { useLanguage } from '@/lib/i18n'
 
 interface BreakOverlayProps {
   challenge: Challenge
@@ -27,6 +28,8 @@ function BreakCountdown({
   onSkip,
   onShuffle,
 }: BreakOverlayProps) {
+  const { lang, t } = useLanguage()
+  const text = challengeText(challenge, lang)
   const [secondsLeft, setSecondsLeft] = useState(duration)
 
   useEffect(() => {
@@ -45,7 +48,7 @@ function BreakCountdown({
       className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 p-4 backdrop-blur-md"
       role="dialog"
       aria-modal="true"
-      aria-label="Pausa para descanso dos olhos"
+      aria-label={t('breakDialogAria')}
     >
       <div className="animate-breathe w-full max-w-md">
         <div className="rounded-2xl border bg-card p-6 shadow-2xl sm:p-8">
@@ -57,22 +60,19 @@ function BreakCountdown({
                 aria-hidden="true"
               />
               <div className="space-y-2">
-                <h2 className="text-2xl font-bold">Muito bem! 🎉</h2>
-                <p className="text-muted-foreground">
-                  Quer descansar mais um pouco? Fique à vontade — o próximo
-                  ciclo só recomeça quando você voltar ao foco.
-                </p>
+                <h2 className="text-2xl font-bold">{t('wellDone')}</h2>
+                <p className="text-muted-foreground">{t('wellDoneBody')}</p>
               </div>
               <Button size="lg" className="w-full" onClick={onComplete}>
                 <RefreshCw className="mr-2 h-4 w-4" aria-hidden="true" />
-                Voltar ao foco
+                {t('backToFocus')}
               </Button>
             </div>
           ) : (
             /* ---------- Desafio em andamento ---------- */
             <div className="flex flex-col items-center gap-5 text-center">
               <span className="text-xs font-semibold uppercase tracking-widest text-primary">
-                Hora da pausa 👁️
+                {t('breakTime')}
               </span>
 
               <TimerRing progress={progress} size={180} strokeWidth={10} active>
@@ -83,7 +83,7 @@ function BreakCountdown({
                   {secondsLeft}
                 </span>
                 <span className="text-xs text-muted-foreground">
-                  segundos · no mínimo
+                  {t('secondsAtLeast')}
                 </span>
               </TimerRing>
 
@@ -91,9 +91,9 @@ function BreakCountdown({
                 <div className="text-4xl" aria-hidden="true">
                   {challenge.emoji}
                 </div>
-                <h2 className="text-xl font-bold">{challenge.title}</h2>
+                <h2 className="text-xl font-bold">{text.title}</h2>
                 <p className="text-balance text-sm text-muted-foreground">
-                  {challenge.tip}
+                  {text.tip}
                 </p>
               </div>
 
@@ -104,11 +104,11 @@ function BreakCountdown({
                   onClick={onShuffle}
                 >
                   <RefreshCw className="mr-2 h-4 w-4" aria-hidden="true" />
-                  Trocar desafio
+                  {t('shuffleChallenge')}
                 </Button>
                 <Button variant="ghost" className="flex-1" onClick={onSkip}>
                   <SkipForward className="mr-2 h-4 w-4" aria-hidden="true" />
-                  Pular pausa
+                  {t('skipBreak')}
                 </Button>
               </div>
             </div>

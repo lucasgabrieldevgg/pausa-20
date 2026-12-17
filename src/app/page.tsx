@@ -17,6 +17,7 @@ import { ThemeToggle } from '@/components/theme-toggle'
 import { TimerRing } from '@/components/timer-ring'
 import { Button } from '@/components/ui/button'
 import { useEyeBreak } from '@/hooks/use-eye-break'
+import { LanguageButton, useLanguage } from '@/lib/i18n'
 import { primeAudio } from '@/lib/sound'
 
 function formatTime(ms: number): string {
@@ -27,6 +28,7 @@ function formatTime(ms: number): string {
 }
 
 export default function Home() {
+  const { t } = useLanguage()
   const eb = useEyeBreak()
 
   const intervalMs = eb.settings.intervalMinutes * 60_000
@@ -53,13 +55,14 @@ export default function Home() {
             <Armchair className="h-5 w-5" aria-hidden="true" />
           </div>
           <div className="leading-tight">
-            <h1 className="text-lg font-bold">Pausa 20</h1>
+            <h1 className="text-lg font-bold">{t('appName')}</h1>
             <p className="text-xs text-muted-foreground">
-              lembrete para olhar para outras coisas
+              {t('tagline')}
             </p>
           </div>
         </div>
         <div className="flex items-center gap-1">
+          <LanguageButton />
           <ThemeToggle />
           <SettingsPanel
             settings={eb.settings}
@@ -83,7 +86,7 @@ export default function Home() {
               <span className="text-5xl font-bold tabular-nums">
                 {eb.settings.intervalMinutes}
               </span>
-              <span className="text-xs text-muted-foreground">minutos</span>
+              <span className="text-xs text-muted-foreground">{t('minutes')}</span>
             </>
           ) : (
             <>
@@ -94,7 +97,7 @@ export default function Home() {
                 {formatTime(eb.remainingMs)}
               </span>
               <span className="text-xs text-muted-foreground">
-                {eb.status === 'paused' ? 'pausado' : 'para a pausa'}
+                {eb.status === 'paused' ? t('paused') : t('untilBreak')}
               </span>
             </>
           )}
@@ -103,13 +106,13 @@ export default function Home() {
         <div className="flex flex-col items-center gap-3 text-center">
           <p className="text-balance text-sm text-muted-foreground" aria-live="polite">
             {eb.status === 'idle' &&
-              'Deixe esta aba aberta — eu te aviso na hora de descansar os olhos.'}
+              t('statusIdle')}
             {eb.status === 'running' &&
-              'Siga seus afazeres. Avisarei você no momento certo.'}
+              t('statusRunning')}
             {eb.status === 'paused' &&
-              'Timer pausado. Retome quando quiser continuar.'}
-            {eb.status === 'alert' && 'Chegou a hora! Que tal uma pausa rápida?'}
-            {eb.status === 'breaking' && 'Pausa em andamento...'}
+              t('statusPaused')}
+            {eb.status === 'alert' && t('statusAlert')}
+            {eb.status === 'breaking' && t('statusBreaking')}
           </p>
 
           {/* ---------- Controles ---------- */}
@@ -117,18 +120,18 @@ export default function Home() {
             {eb.status === 'idle' && (
               <Button size="lg" onClick={handleStart} className="px-8">
                 <Play className="mr-2 h-5 w-5" aria-hidden="true" />
-                Iniciar
+                {t('start')}
               </Button>
             )}
             {eb.status === 'running' && (
               <>
                 <Button size="lg" variant="outline" onClick={eb.pause}>
                   <Pause className="mr-2 h-5 w-5" aria-hidden="true" />
-                  Pausar
+                  {t('pause')}
                 </Button>
                 <Button size="lg" variant="ghost" onClick={eb.reset}>
                   <RotateCcw className="mr-2 h-5 w-5" aria-hidden="true" />
-                  Zerar
+                  {t('reset')}
                 </Button>
               </>
             )}
@@ -136,18 +139,18 @@ export default function Home() {
               <>
                 <Button size="lg" onClick={eb.resume} className="px-8">
                   <Play className="mr-2 h-5 w-5" aria-hidden="true" />
-                  Retomar
+                  {t('resume')}
                 </Button>
                 <Button size="lg" variant="ghost" onClick={eb.reset}>
                   <RotateCcw className="mr-2 h-5 w-5" aria-hidden="true" />
-                  Zerar
+                  {t('reset')}
                 </Button>
               </>
             )}
             {eb.status === 'alert' && (
               <Button size="lg" onClick={eb.startBreak} className="px-8">
                 <Coffee className="mr-2 h-5 w-5" aria-hidden="true" />
-                Fazer pausa de 20s
+                {t('takeBreak20')}
               </Button>
             )}
           </div>
@@ -160,15 +163,10 @@ export default function Home() {
         >
           <h2 id="regra-202020" className="flex items-center gap-2 font-semibold">
             <Timer className="h-4 w-4 text-primary" aria-hidden="true" />
-            O que é a regra 20-20-20?
+            {t('ruleTitle')}
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            A cada 20 minutos — ou menos, olhe para algo a cerca de 20 pés
-            (≈ 6 metros) de distância por pelo menos 20 segundos. Ou seja:
-            nunca fique mais de 20 minutos sem dar uma escapada aos olhos.
-            Esse pequeno hábito reduz a fadiga ocular causada por telas,
-            ajuda a manter os olhos hidratados e pode melhorar sua
-            concentração ao longo do dia.
+            {t('ruleBody')}
           </p>
         </section>
       </main>
@@ -176,12 +174,12 @@ export default function Home() {
       {/* ---------- Rodapé fixo ---------- */}
       <footer className="mt-auto border-t px-4 py-3 text-center text-xs text-muted-foreground">
         <p>
-          Pausas concluídas hoje:{' '}
+          {t('breaksToday')}{' '}
           <span className="font-semibold text-foreground">
             {eb.breaksToday}
           </span>{' '}
-          · Ciclo atual: {eb.settings.intervalMinutes} min · Modo:{' '}
-          {eb.settings.mode === 'challenge' ? 'desafio guiado' : 'só avisar'}
+          · {t('currentCycle')} {eb.settings.intervalMinutes} min · {t('modeLabel')}{' '}
+          {eb.settings.mode === 'challenge' ? t('modeChallenge') : t('modeSimple')}
         </p>
       </footer>
 
@@ -199,15 +197,15 @@ export default function Home() {
             <div className="rounded-xl border bg-card p-4 shadow-xl">
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <p className="font-semibold">👁️ Hora de descansar os olhos!</p>
+                  <p className="font-semibold">{t('alertTitle')}</p>
                   <p className="mt-1 text-sm text-muted-foreground">
-                    Olhe para algo longe por pelo menos 20 segundos.
+                    {t('alertBody')}
                   </p>
                 </div>
               </div>
               <div className="mt-3 flex gap-2">
                 <Button size="sm" className="flex-1" onClick={eb.startBreak}>
-                  Pausa guiada (20s)
+                  {t('guidedBreak')}
                 </Button>
                 <Button
                   size="sm"
@@ -215,7 +213,7 @@ export default function Home() {
                   className="flex-1"
                   onClick={() => eb.snooze(5)}
                 >
-                  Adiar 5 min
+                  {t('snooze5')}
                 </Button>
               </div>
             </div>
