@@ -1,0 +1,8 @@
+# Pause 20
+
+> An eye-rest reminder based on the 20-20-20 rule: keep the tab open and get periodic reminders (sound, banner or optional browser notification) to look away from the screen, with quick 20-second challenges, snooze and a daily completed-break counter. English by default with a pt-BR option. No sign-up and no server: settings and stats stay in the browser.
+
+## Links
+- [App](https://pause-20.vercel.app/)
+- [Privacy](https://pause-20.vercel.app/privacy.html)
+- [Source code](https://github.com/lucsdevgg/pause-20)

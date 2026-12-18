@@ -67,6 +67,9 @@ export default function RootLayout({
         >
           <LanguageProvider>
             {children}
+            <footer style={{ textAlign: "center", padding: "1rem", fontSize: "0.85rem" }}>
+              <a href="/privacy.html">Privacy</a>
+            </footer>
             <Toaster />
           </LanguageProvider>
         </ThemeProvider>
